@@ -35,3 +35,35 @@ class MensagemContato(models.Model):
         verbose_name = "Mensagem de Contato"
         verbose_name_plural = "Mensagens de Contato"
         ordering = ['-data_envio']
+
+from django.db import models
+
+class Produto(models.Model):
+    foto = models.ImageField(null=True, blank=True)
+    nome = models.CharField(max_length=100)
+    categoria = models.CharField(max_length=100)
+    descricao = models.CharField(max_length=100)
+    valor = models.FloatField()
+    em_estoque = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.nome
+    
+    class Meta:
+        verbose_name = "Produto"
+        verbose_name_plural = "Produtos"
+
+class Cliente(models.Model):
+    foto = models.ImageField(null=True, blank=True)
+    nome = models.CharField(max_length=100)
+    idade = models.FloatField()
+    email = models.EmailField()
+    contato = models.FloatField()
+    status = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.nome
+    
+    class Meta:
+        verbose_name = "Cliente"
+        verbose_name_plural = "Clientes"

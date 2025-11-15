@@ -20,7 +20,7 @@ header {
 }
 
 .header {
-    background-color: blueviolet;
+    background-color: rgb(34, 31, 223);
     color: white;
     padding: 1rem;
 }
@@ -64,7 +64,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: blueviolet;
+    background-color: rgb(34, 31, 223);
     color: #fff;
     font-weight: bold;    
     padding: 1rem;

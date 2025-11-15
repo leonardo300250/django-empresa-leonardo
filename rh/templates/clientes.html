@@ -4,4 +4,23 @@
 {% block content %}
     <h3>Página de Clientes</h3>
 
+    {% for cliente in clientes %}
+    <section class="card-cliente">
+        {% if cliente.foto.url != null %}
+        <img src="{{ cliente.foto.url }}" alt="Foto de {{cliente.nome}}">
+        {% else %}
+        <img src="/static/images/usuario-sem-imagem.png" alt="Foto padrão de usuário">
+        {% endif %}
+        <div class="info-cliente">
+            <h4>{{cliente.nome}}</h4>
+            <p>Idade: {{cliente.idade}} </p>
+            <p>Email: {{cliente.email}} </p>
+            <p>Contato: {{cliente.contato}}</p>
+            {% if cliente.status == True %}
+                <p>Situação: Ativo</p>
+            {% endif %}
+        </div>
+    </section>
+    {% endfor %}
+
 {% endblock %}

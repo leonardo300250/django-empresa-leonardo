@@ -1,13 +1,24 @@
 from django.shortcuts import redirect, render
-from .models import Funcionarios
+from .models import Funcionarios, Produto, Cliente
 from .forms import ContatoModelForm
 # Create your views here.
 def home(request):
     return render(request,'home.html')
+
 def produtos(request):
-    return render(request,'produtos.html')
+    produtos = Produto.objects.filter(em_estoque=True)
+    context = {
+        'produtos': produtos
+    }
+    return render(request,'produtos.html', context)
+
 def clientes(request):
-    return render(request,'clientes.html')
+    clientes = Cliente.objects.filter(status=True)
+    context = {
+        'clientes' : clientes
+    }
+    return render(request,'clientes.html', context)
+
 def funcionarios(request):
     funcionarios = Funcionarios.objects.filter(status=True)
     context = {
