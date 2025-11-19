@@ -56,7 +56,11 @@ coverage.xml
 # Django specific files
 *.log
 local_settings.py
+<<<<<<< HEAD
 #db.sqlite3
+=======
+db.sqlite3
+>>>>>>> 1cdbfba3bd16fe58f7eab7d58ce30dc380c51a57
 media/  # For user-uploaded files, if not managed by a separate storage solution
 
 # IDE-specific files (e.g., PyCharm)

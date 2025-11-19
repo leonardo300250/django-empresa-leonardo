@@ -6,6 +6,14 @@
 
     {% for cliente in clientes %}
     <section class="card-cliente">
+<<<<<<< HEAD
+=======
+        {% if cliente.foto.url != null %}
+        <img src="{{ cliente.foto.url }}" alt="Foto de {{cliente.nome}}">
+        {% else %}
+        <img src="/static/images/usuario-sem-imagem.png" alt="Foto padrão de usuário">
+        {% endif %}
+>>>>>>> 1cdbfba3bd16fe58f7eab7d58ce30dc380c51a57
         <div class="info-cliente">
             <h4>{{cliente.nome}}</h4>
             <p>Idade: {{cliente.idade}} </p>
